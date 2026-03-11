@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Feliz Aniversário Dani 💙</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+
+background:linear-gradient(140deg,#0099ff,#003366,#000);
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+color:white;
+text-align:center;
+overflow-x:hidden;
+
+}
+
+.container{
+
+width:90%;
+max-width:850px;
+
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(14px);
+
+border-radius:25px;
+
+padding:40px 30px;
+
+box-shadow:0 20px 60px rgba(0,0,0,0.5);
+
+animation:fade 1.2s;
+
+}
+
+@keyframes fade{
+
+from{opacity:0;transform:translateY(30px)}
+to{opacity:1;transform:translateY(0)}
+
+}
+
+h1{
+
+font-size:clamp(34px,6vw,58px);
+margin-bottom:10px;
+
+}
+
+.subtitle{
+
+opacity:.9;
+margin-bottom:25px;
+font-size:clamp(15px,3vw,20px);
+
+}
+
+.message{
+
+font-size:clamp(15px,2.7vw,18px);
+
+line-height:1.7;
+
+padding:25px;
+
+background:rgba(255,255,255,0.1);
+
+border-radius:18px;
+
+margin-bottom:30px;
+
+}
+
+button{
+
+padding:16px 40px;
+
+border:none;
+
+border-radius:40px;
+
+font-size:18px;
+
+background:#00aaff;
+
+color:white;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+button:hover{
+
+transform:scale(1.08);
+
+background:#0088cc;
+
+}
+
+#surpresa{
+
+margin-top:25px;
+
+font-size:28px;
+
+font-weight:600;
+
+display:none;
+
+}
+
+.teddy{
+
+position:absolute;
+
+font-size:55px;
+
+animation:float 6s ease-in-out infinite;
+
+}
+
+@keyframes float{
+
+0%{transform:translateY(0)}
+50%{transform:translateY(-20px)}
+100%{transform:translateY(0)}
+
+}
+
+.confetti{
+
+position:fixed;
+
+width:8px;
+height:8px;
+
+top:-10px;
+
+animation:fall linear forwards;
+
+}
+
+@keyframes fall{
+
+to{
+transform:translateY(110vh);
+}
+
+}
+
+.heart{
+
+position:absolute;
+
+font-size:20px;
+
+animation:heart 6s linear infinite;
+
+}
+
+@keyframes heart{
+
+0%{transform:translateY(0);opacity:0}
+40%{opacity:1}
+100%{transform:translateY(-600px);opacity:0}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="teddy" style="top:7%;left:7%">🧸</div>
+<div class="teddy" style="top:20%;right:8%">🧸</div>
+<div class="teddy" style="bottom:12%;left:10%">🧸</div>
+<div class="teddy" style="bottom:10%;right:10%">🧸</div>
+
+<div class="container">
+
+<h1>🎉 Feliz Aniversário Dani 💙</h1>
+
+<p class="subtitle">
+Hoje o dia é todinho teu ✨
+</p>
+
+<div class="message">
+
+Feliz aniversário, Dani! Muita saúde, paz, felicidade e tudo de bom que a vida pode nos proporcionar. Aproveita muito o teu dia!
+
+<br><br>
+
+Mesmo que a gente brigue às vezes (raramente… mas tu é chata às vezes KKKK), eu gosto muito de ti. Tu é uma pessoa muito especial pra mim — e sim, tu é especial (PCD).
+
+<br><br>
+
+Sempre que precisar de algo, vou estar aqui. Mesmo que agora a gente esteja um pouco distante por não estudarmos mais na mesma escola e tudo mais, tu sabe que eu sempre tô aqui.
+
+<br><br>
+
+Beijos do protagonista. 💙
+
+</div>
+
+<button onclick="surpresa()">🎁 Clique para uma surpresa</button>
+
+<div id="surpresa">
+
+💙 Dani, tu é incrível! ⚽🧸
+
+</div>
+
+</div>
+
+<script>
+
+function surpresa(){
+
+document.getElementById("surpresa").style.display="block"
+
+for(let i=0;i<150;i++){
+
+let confetti=document.createElement("div")
+
+confetti.classList.add("confetti")
+
+confetti.style.left=Math.random()*100+"vw"
+
+let cores=["#0099ff","#ffffff","#000000","#00ccff"]
+
+confetti.style.background=cores[Math.floor(Math.random()*cores.length)]
+
+confetti.style.animationDuration=(Math.random()*3+2)+"s"
+
+document.body.appendChild(confetti)
+
+}
+
+}
+
+function heart(){
+
+let h=document.createElement("div")
+
+h.classList.add("heart")
+
+h.innerHTML="💙"
+
+h.style.left=Math.random()*100+"vw"
+
+h.style.bottom="0"
+
+document.body.appendChild(h)
+
+setTimeout(()=>{h.remove()},6000)
+
+}
+
+setInterval(heart,800)
+
+</script>
+
+</body>
+
+</html>
